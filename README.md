@@ -128,3 +128,158 @@ The following documents describe the planned requirements and design of the AI Q
 **Course:** CSE 4104 - Software Development III
 
 **Team:** CSE4104-7E-T03
+
+
+
+---
+
+## Week 05: UI/UX Design and Development Planning
+
+### Project Name
+Studywise AI - AI Quiz Generator & Smart Study Assistant
+
+### UI/UX Design
+
+The application includes 13 major user interface screens:
+
+1. Landing / Home Page
+2. Login Page
+3. Registration Page
+4. Student Dashboard
+5. User Profile
+6. Study Materials and PDF Upload
+7. AI Study Summary
+8. AI Quiz Generator
+9. Quiz Participation
+10. Quiz Results and Answer Review
+11. Quiz History
+12. Performance Analytics
+13. Revision Recommendations
+
+### Figma Prototype
+
+[View Interactive UI/UX Prototype](https://www.figma.com/make/ZXsjAnAZ5jG3XhxbrVzLJg/AI-Study-Assistant)
+
+### Design Resources
+
+- [UI/UX Screenshots and User Flow](./design/)
+- [Development Planning Documents](./docs/)
+
+### Final Technology Stack
+
+| Category | Technology |
+|---|---|
+| Frontend | React.js |
+| Styling | Tailwind CSS |
+| Backend | Node.js and Express.js |
+| Database | MongoDB |
+| AI Service | Google Gemini API |
+| PDF Processing | PDF.js |
+| Authentication | JWT and bcrypt |
+| API Testing | Postman |
+| UI/UX Design | Figma Make |
+| Diagram Design | Draw.io |
+| Version Control | Git and GitHub |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
+| Database Hosting | MongoDB Atlas |
+
+### Team Task Distribution
+
+| Member | Student ID | Responsibility |
+|---|---|---|
+| Naimur Rahman Chayon | 11230321368 | Team Leader and Backend Development |
+| Ajijur Rahman Shamim | 11230321366 | UI/UX and Frontend Development |
+| Farjana Sultana | 11230321362 | Testing, Documentation and Deployment |
+| GM Riyad Rahman | 11230321578 | AI Integration and Database Development |
+
+### Development Roadmap
+
+| Week | Development Phase | Responsible Members |
+|---|---|---|
+| Week 05 | UI/UX Design and Planning | All Members |
+| Week 06 | Backend and Database Development | Chayon and Riyad |
+| Week 07 | Frontend Development | Shamim |
+| Week 08 | AI Integration and PDF Processing | Riyad and Chayon |
+| Week 09 | Feature Completion and System Integration | Chayon, Shamim and Riyad |
+| Week 10 | Testing and Debugging | Farjana and All Members |
+| Week 11 | Deployment and Final Documentation | All Members |
+
+### Repository Structure
+
+    ai-quiz-generator/
+    ├── frontend/
+    ├── backend/
+    ├── database/
+    ├── docs/
+    ├── design/
+    ├── tests/
+    ├── .gitignore
+    └── README.md
+
+### Development Environment Setup Plan
+
+Prerequisites:
+
+- Node.js LTS
+- npm
+- Git
+- Visual Studio Code
+- MongoDB Atlas account
+- Google Gemini API key
+
+Clone the repository:
+
+    git clone https://github.com/naimrahmansedit-hue/ai-quiz-generator.git
+    cd ai-quiz-generator
+
+Planned frontend setup after initialization:
+
+    cd frontend
+    npm install
+    npm run dev
+
+Planned backend setup after initialization:
+
+    cd backend
+    npm install
+    npm start
+
+Planned backend environment variables:
+
+    PORT=5000
+    MONGODB_URI=your_mongodb_connection_string
+    GEMINI_API_KEY=your_gemini_api_key
+    JWT_SECRET=your_secure_secret
+
+Never commit actual API keys, passwords or environment files.
+
+The installation and startup commands will become
+available after the respective modules are initialized
+and their package scripts are configured.
+
+### Current Project Status
+
+- [x] Project Proposal
+- [x] Software Requirements Specification
+- [x] System Design and Architecture
+- [x] Desktop UI/UX Prototype
+- [x] User Flow Diagram
+- [x] Development Roadmap
+- [x] Team Task Distribution
+- [x] Technology Setup Planning
+- [ ] Mobile Responsiveness Verification
+- [ ] Backend Development
+- [ ] Frontend Development
+- [ ] Database Implementation
+- [ ] AI Integration
+- [ ] Software Testing
+- [ ] Final Deployment
+
+The current Figma application is an interactive
+UI/UX prototype. Authentication and AI features
+are simulated for demonstration purposes.
+
+Full software implementation will begin in Week 06.
+
+---
