@@ -131,5 +131,53 @@ router.get('/profile', async (req, res) => {
   }
 });
 
+
+// Update student profile
+router.put('/profile', require('../middleware/auth'),
+  async (req, res) => {
+    try {
+      const { name } = req.body;
+
+      if (typeof name !== 'string' ||
+          !name.trim() || name.length > 100) {
+        return res.status(400).json({
+          message: 'Valid name is required'
+        });
+      }
+
+      const user = await User.findByIdAndUpdate(
+        req.user.id,
+        { name: name.trim() },
+        { new: true, runValidators: true }
+      ).select('-password');
+
+      if (!user) {
+        return res.status(404).json({
+          message: 'User not found'
+        });
+      }
+
+      res.json({
+        message: 'Profile updated successfully',
+        user
+      });
+
+    } catch (error) {
+      res.status(500).json({
+        message: 'Profile update failed'
+      });
+    }
+});
+
+// Logout - client must remove stored JWT
+router.post('/logout', require('../middleware/auth'),
+  (req, res) => {
+    res.json({
+      message: 'Logout successful',
+      action: 'Remove the stored token'
+    });
+});
+
 module.exports = router;
+
 
