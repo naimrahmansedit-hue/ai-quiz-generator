@@ -1,12 +1,10 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import {defineConfig} from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwind from '@tailwindcss/vite'
 
-// Frontend runs on http://localhost:5173
-// API calls to /api are forwarded to the backend on port 5000.
+const proxy = { '/api': process.env.API_TARGET || 'http://127.0.0.1:5000' }
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    port: 5173,
-    proxy: { '/api': 'http://localhost:5000' },
-  },
-});
+  plugins: [react(), tailwind()],
+  server: {port: 5173, proxy},
+  preview: {proxy}
+})
