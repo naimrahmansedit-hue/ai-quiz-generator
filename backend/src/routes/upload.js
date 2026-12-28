@@ -22,6 +22,39 @@ const materialSchema = new mongoose.Schema({
 const Material = mongoose.models.Material ||
   mongoose.model('Material', materialSchema);
 
+function extract(text) {
+  return text.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/)
+    .slice(0, 5).join(' ').slice(0, 1500);
+}
+
+router.post('/notes', auth, async (req, res) => {
+  const { title, text } = req.body;
+  if (typeof title !== 'string' || !title.trim() || title.length > 120 ||
+      typeof text !== 'string' || !text.trim() || text.length > 15000) {
+    return res.status(400).json({ message: 'Enter a title and up to 15,000 characters of notes.' });
+  }
+  try {
+    const saved = await Material.create({
+      user: req.user.id, title: title.trim(), text: text.trim(),
+      summary: extract(text.trim()), pages: 0
+    });
+    res.status(201).json({ materialId: saved._id, summary: saved.summary });
+  } catch {
+    res.status(500).json({ message: 'Unable to save notes.' });
+  }
+});
+
+router.get('/:id', auth, async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(400);
+    const item = await Material.findOne({ _id: req.params.id, user: req.user.id });
+    if (!item) return res.status(404).json({ message: 'Material not found.' });
+    res.json(item);
+  } catch {
+    res.status(500).json({ message: 'Unable to read material.' });
+  }
+});
+
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
@@ -73,12 +106,7 @@ router.post('/', auth, (req, res) => {
     }
 
     try {
-      const summary = text
-        .replace(/\s+/g, ' ')
-        .split(/(?<=[.!?])\s+/)
-        .slice(0, 5)
-        .join(' ')
-        .slice(0, 1500);
+      const summary = extract(text);
 
       const material = await Material.create({
         user: req.user.id,

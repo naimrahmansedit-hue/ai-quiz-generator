@@ -7,6 +7,7 @@ const resultSchema = new mongoose.Schema({
   totalQuestions: Number,
   correctAnswers: Number,
   weakTopics: [String],
+  review: { type: [{ question: String, selected: String, correct: String, isCorrect: Boolean }], default: undefined },
   createdAt: { type: Date, default: Date.now },
 });
 

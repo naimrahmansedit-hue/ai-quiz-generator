@@ -10,7 +10,7 @@ router.get('/', auth, async (req, res) => {
   try {
     const results = await Result.find({
       user: req.user.id
-    }).sort({ createdAt: -1 });
+    }).select('-review').sort({ createdAt: -1 });
 
     const totalQuizzes = await Quiz.countDocuments({
       user: req.user.id
@@ -46,6 +46,17 @@ router.get('/', auth, async (req, res) => {
     res.status(500).json({
       message: 'Failed to retrieve progress'
     });
+  }
+});
+
+router.get('/:id', auth, async (req, res) => {
+  try {
+    if (!require('mongoose').isValidObjectId(req.params.id)) return res.sendStatus(400);
+    const result = await Result.findOne({ _id: req.params.id, user: req.user.id });
+    if (!result) return res.status(404).json({ message: 'Attempt not found.' });
+    res.json(result);
+  } catch {
+    res.status(500).json({ message: 'Unable to read this attempt.' });
   }
 });
 
