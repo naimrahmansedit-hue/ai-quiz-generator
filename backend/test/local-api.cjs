@@ -43,4 +43,8 @@ for (const model of Object.values(mongoose.models)) {
   }
 }
 app.get('/api/health', (req,res)=>res.json({storage:'temporary'}))
-app.listen(5077,'127.0.0.1',()=>console.log('Test API on 5077. Data is lost on exit.'))
+module.exports = app
+if (require.main === module) {
+  app.use(express.static(require('node:path').join(__dirname,'../../frontend/dist')))
+  app.listen(5077,'127.0.0.1',()=>console.log('Open http://127.0.0.1:5077 • Temporary demo. Data is lost on exit.'))
+}
