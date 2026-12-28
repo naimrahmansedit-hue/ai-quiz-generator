@@ -71,6 +71,7 @@ export default function App(){
     session.clear()
     setUser(null)
     setProblem('')
+    setRoute('login/'+reason)
     go('login/'+reason)
   }
   function logout(){
