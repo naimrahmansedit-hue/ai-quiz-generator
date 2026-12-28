@@ -159,6 +159,12 @@ router.post('/:id/submit', auth, async (req, res) => {
       score,
       totalQuestions,
       correctAnswers,
+      review: quiz.questions.map((q, i) => ({
+        question: q.question,
+        selected: q.options[answers[i]],
+        correct: q.options[q.correctAnswer],
+        isCorrect: answers[i] === q.correctAnswer
+      })),
       weakTopics: [...weakTopics]
     });
 
