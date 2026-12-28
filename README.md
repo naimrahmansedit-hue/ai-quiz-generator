@@ -1,6 +1,6 @@
 # Studywise AI · AI Quiz Generator & Smart Study Assistant
 
-CSE4104 Software Development III · Section 7E · Team T03  
+CSE4104 Software Development III · Section 7E · Team T03
 Northern University of Business and Technology, Khulna
 
 [GitHub repository](https://github.com/naimrahmansedit-hue/ai-quiz-generator) · [Week 05 prototype](https://www.figma.com/make/ZXsjAnAZ5jG3XhxbrVzLJg/AI-Study-Assistant) · [Setup](docs/SETUP.md) · [Browser test](tests/README.md)
